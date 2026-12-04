@@ -253,6 +253,8 @@ function norm(s){
   s.team.forEach(n=>{s.counts[n]=s.counts[n]||0;s.absent[n]=!!s.absent[n];s.paid[n]=!!s.paid[n];s.unav[n]=!!s.unav[n]});
   s.log=s.log||[];s.todayPayer=s.todayPayer||null;s.day=s.day||'';s.ver=s.ver||0;
   s.idx=Math.min(Math.max(s.idx||0,0),Math.max(s.team.length-1,0));
+  // Ročno izbran naslednji: velja le za člana, ki obstaja in v tem krogu še ni plačal.
+  if(!s.nextOverride||!s.team.includes(s.nextOverride)||s.paid[s.nextOverride])s.nextOverride=null;
   return s;
 }
 let S=norm({});
@@ -272,7 +274,10 @@ function fair(s,unpaidOnly){
   return c[0].ix;
 }
 
-const nextIx=s=>{const i=fair(s,true);return i<0?fair(s,false):i};
+const nextIx=s=>{
+  const o=s.nextOverride;
+  if(o){const k=s.team.indexOf(o);if(k>=0&&valid(s,o)&&!s.paid[o])return k}
+  const i=fair(s,true);return i<0?fair(s,false):i};
 const nextName=s=>{const i=nextIx(s);return i<0?null:s.team[i]};
 function adv(s){const i=nextIx(s);if(i>=0)s.idx=i}
 
@@ -528,6 +533,7 @@ const A=window.A={
       if(!currentNext) throw new Error('none');
       s.unav[currentNext] = true;
       s.paid[currentNext] = false;
+      if(s.nextOverride === currentNext) s.nextOverride = null;
       checkRound(s);
       adv(s);
       w = currentNext;
@@ -570,6 +576,7 @@ const A=window.A={
     run(s => clearTodayPayerState(s), 'Prikaz "Časti danes" je izklopljen. Vrstni red je povrnjen.');
   },
   async setPayerAdmin(who){
+    document.activeElement?.blur();
     run(s => {
       if(who === 'none'){
         clearTodayPayerState(s);
@@ -719,7 +726,16 @@ const A=window.A={
 
   // --- EKIPA ---
   count(i,d){run(s=>{const n=s.team[i];s.counts[n]=Math.max(0,s.counts[n]+d)})},
-  setNext(i){run(s=>{s.idx=i},`${S.team[i]} je nastavljen kot naslednji.`)},
+  setNext(i){
+    document.activeElement?.blur();
+    const n=S.team[i];if(!n)return;
+    if(S.absent[n])return toast(`${n} je označen kot dopust / odsoten. Najprej odznači dopust.`,'err');
+    run(s=>{
+      if(!s.team.includes(n))return;
+      s.unav[n]=false;s.paid[n]=false;
+      s.nextOverride=n;adv(s);
+    },`${n} je nastavljen kot naslednji.`);
+  },
   togglePaid(i){run(s=>{const n=s.team[i];s.paid[n]=!s.paid[n]})},
   toggleAbs(i){run(s=>{const n=s.team[i];s.absent[n]=!s.absent[n];checkRound(s);adv(s)})},
   move(i,d){const j=i+d;if(j<0||j>=S.team.length)return;run(s=>{[s.team[i],s.team[j]]=[s.team[j],s.team[i]]})},
@@ -727,7 +743,7 @@ const A=window.A={
     const nn=document.getElementById('rn'+i).value.trim(),old=S.team[i];
     if(!nn||nn===old||S.team.includes(nn))return;
     run(s=>{s.team[i]=nn;for(const k of['counts','absent','paid','unav']){s[k][nn]=s[k][old];delete s[k][old]}
-      if(s.todayPayer===old)s.todayPayer=nn;s.log.forEach(l=>{if(l.who===old)l.who=nn})},'Ime spremenjeno.');
+      if(s.todayPayer===old)s.todayPayer=nn;if(s.nextOverride===old)s.nextOverride=nn;s.log.forEach(l=>{if(l.who===old)l.who=nn})},'Ime spremenjeno.');
     if(me===old){me=nn;ls.set('kava_member_'+user.uid,me)}
   },
   async remove(i){
@@ -1087,7 +1103,7 @@ function viewAdmin(){
   const team=S.team.map((n,i)=>`<div class="p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 space-y-2 text-xs">
     <div class="flex gap-1"><input id="rn${i}" value="${esc(n)}" class="inp"><button onclick="A.rename(${i})" class="px-2 rounded-lg bg-blue-600 text-white">✏️</button><button onclick="A.remove(${i})" class="px-2 rounded-lg bg-red-600 text-white">🗑️</button></div>
     <div class="flex items-center justify-between"><span class="font-semibold">Skupaj rund:</span><span class="flex items-center gap-1"><button onclick="A.count(${i},-1)" class="px-2 py-1 rounded bg-slate-200 dark:bg-slate-700">➖</button><strong class="w-6 text-center">${S.counts[n]}</strong><button onclick="A.count(${i},1)" class="px-2 py-1 rounded bg-slate-200 dark:bg-slate-700">➕</button></span></div>
-    <div class="flex flex-wrap gap-1"><button onclick="A.setNext(${i})" class="px-2 py-1 rounded bg-blue-600 text-white">👉 Naslednji</button>
+    <div class="flex flex-wrap gap-1"><button onclick="A.setNext(${i})" class="px-2 py-1 rounded text-white ${nextName(S)===n?'bg-emerald-600':'bg-blue-600'}">${nextName(S)===n?'✅ Naslednji':'👉 Naslednji'}</button>
     <button onclick="A.togglePaid(${i})" class="px-2 py-1 rounded text-white ${S.paid[n]?'bg-emerald-600':'bg-slate-500'}">${S.paid[n]?'✅':'⭕'} Že dal</button>
     <button onclick="A.toggleAbs(${i})" class="px-2 py-1 rounded text-white ${S.absent[n]?'bg-red-600':'bg-slate-500'}">${S.absent[n]?'🌴':'⭕'} Dopust</button>
     <button onclick="A.move(${i},-1)" class="px-2 py-1 rounded bg-slate-200 dark:bg-slate-700">⬆️</button><button onclick="A.move(${i},1)" class="px-2 py-1 rounded bg-slate-200 dark:bg-slate-700">⬇️</button></div></div>`).join('');
