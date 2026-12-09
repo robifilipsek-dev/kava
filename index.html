@@ -9,11 +9,14 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Kava">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
 // One warm tonal scale for grouped surfaces, text, badges and controls.
 const roast={50:'#faf6f0',100:'#f2e9dd',200:'#e5d5c3',300:'#d4bba0',400:'#ba9674',500:'#886546',600:'#795538',700:'#63442f',800:'#4c352a',900:'#352820',950:'#261e1a'};
 const stone={50:'#faf8f5',100:'#f2efea',200:'#e4dfd8',300:'#cfc6bb',400:'#aca196',500:'#73695f',600:'#61584f',700:'#4a423c',800:'#342f2b',900:'#24211f',950:'#181615'};
+const redS={50:'#fef2f2',100:'#fee2e2',200:'#fecaca',300:'#fca5a5',400:'#f87171',500:'#ef4444',600:'#dc2626',700:'#b91c1c',800:'#991b1b',900:'#7f1d1d',950:'#450a0a'};
 tailwind.config={
   darkMode:'class',
   theme:{
@@ -22,7 +25,7 @@ tailwind.config={
         kd:'#422c27',
         kg:'#4c352a',
         ka:'#795538',
-        slate:stone, blue:roast, amber:roast, emerald:roast, red:roast, rose:roast, indigo:roast,
+        slate:stone, blue:roast, amber:roast, emerald:roast, red:redS, rose:roast, indigo:roast,
         bean:'#8a5a34'
       }
     }
@@ -30,144 +33,118 @@ tailwind.config={
 }
 </script>
 <style>
-body { font-family: Inter, system-ui, sans-serif; transition: background-color 0.2s ease, color 0.2s ease; }
-.mg { display: grid; gap: 10px; grid-template-columns: repeat(var(--c), 1fr); }
-@media(max-width:480px){ .mg { grid-template-columns: repeat(2, 1fr) !important; } }
-.inp { width: 100%; padding: .55rem .75rem; border: 1px solid #cbd5e1; border-radius: .6rem; font-size: .875rem; background: #fff; transition: all 0.2s; }
-.dark .inp { background: #0f172a; border-color: #334155; color: #f8fafc; }
-.b { padding: .65rem 1.1rem; border-radius: .75rem; font-weight: 600; font-size: .825rem; color: #fff; transition: all 0.18s ease-in-out; box-shadow: 0 2px 4px rgba(0,0,0,0.08); display: inline-flex; align-items: center; text-align: center; justify-content: center; gap: .4rem; }
-.b:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(0,0,0,0.15); filter: brightness(1.06); }
-.b:active { transform: translateY(0); filter: brightness(0.95); }
+:root{--bg:#f5f3ef;--card:#fff;--fill:#ece8e2;--line:#e4dfd8;--ink:#231a15;--muted:#6b6159;--wash:#f4efe8;--coffee:#7a4a2f;--primary:#7a4a2f;
+--g:#256b4a;--g-bg:#e5f3ea;--g-edge:#86bb9c;--honey:#8a560f;--honey-bg:#fff0d2;--honey-edge:#e3b25c;--plum:#5f4772;--plum-bg:#f0e9f5;--plum-edge:#cdb7dc;
+--red:#d92d20;--red-ink:#b42318;--red-bg:#fdeceb;--red-edge:#f1a59e;--shadow:0 1px 2px rgba(35,26,21,.05),0 8px 24px -14px rgba(35,26,21,.22);
+--mint:var(--g);--mint-bg:var(--g-bg);--mint-edge:var(--g-edge);--ios-bg:var(--bg);--ios-card:var(--card);--ios-fill:var(--fill);--ios-sep:var(--line);--ios-l2:var(--muted)}
+html.dark{--bg:#14100e;--card:#211b18;--fill:#322a25;--line:#3a322c;--ink:#f8f1e8;--muted:#b6aca2;--wash:#2b2420;--coffee:#f0c29b;--primary:#8a5636;
+--g:#9fd9b4;--g-bg:#1d3a2b;--g-edge:#4f9170;--honey:#f2cb91;--honey-bg:#3a2e1e;--honey-edge:#9e7a3f;--plum:#dcc3ea;--plum-bg:#352c3b;--plum-edge:#6a5878;
+--red:#ff6a5e;--red-ink:#ff9d94;--red-bg:#3f1d1a;--red-edge:#a1443c;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -14px rgba(0,0,0,.6);color-scheme:dark}
+html body{font-family:Manrope,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;background:var(--bg)!important;color:var(--ink)!important;-webkit-font-smoothing:antialiased;transition:background-color .2s}
 
-/* Dostopnost in občutek */
-button:focus-visible, .inp:focus-visible { outline: 2px solid #ac825b; outline-offset: 2px; }
-.inp:focus { border-color: #906b4a; box-shadow: 0 0 0 3px rgba(145,104,68,.22); outline: none; }
-header button { min-height: 40px; min-width: 40px; display: inline-flex; align-items: center; justify-content: center; }
-@keyframes kfade { from { opacity: 0 } to { opacity: 1 } }
-@keyframes kpop { from { opacity: 0; transform: translateY(8px) scale(.97) } to { opacity: 1; transform: none } }
-#modal > div { animation: kfade .15s ease-out; }
-#modal > div > div { animation: kpop .18s ease-out; }
-#help > div { animation: kfade .15s ease-out; }
-#help > div > div { animation: kpop .18s ease-out; }
-summary { list-style: none; }
-summary::-webkit-details-marker { display: none; }
-@media (prefers-reduced-motion: reduce) {
-  #help > div, #help > div > div { animation: none; }
-  #modal > div, #modal > div > div { animation: none; }
-  .b { transition: none; }
-}
+/* Gumbi */
+.b{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.75rem 1.1rem;border-radius:14px;font-size:.95rem;font-weight:700;color:#fff;text-align:center;border:0;cursor:pointer;transition:filter .15s,transform .12s}
+.b:hover{filter:brightness(1.07)}.b:active{transform:scale(.98)}
+html body .bg-blue-600{background:var(--primary)!important;color:#fff}
+html body .bg-emerald-600{background:#2b7a56!important;color:#fff}
+html body .bg-red-600{background:#d92d20!important;color:#fff}
+html body .bg-rose-600{background:var(--red-bg)!important;color:var(--red-ink)}
+html body .bg-amber-500{background:var(--honey-bg)!important;color:var(--honey);box-shadow:inset 0 0 0 1px var(--honey-edge)}
+html body .bg-indigo-600{background:var(--plum-bg)!important;color:var(--plum);box-shadow:inset 0 0 0 1px var(--plum-edge)}
+html body .b.bg-slate-600,html body .b.bg-kg{background:var(--fill)!important;color:var(--coffee)}
 
-/* ===== iOS VIDEZ ===== */
-:root{--ios-bg:#f2f2f7;--ios-card:#fff;--ios-sep:rgba(60,60,67,.18);--ios-fill:rgba(118,118,128,.12);--ios-l2:#8e8e93}
-html.dark{--ios-bg:#000;--ios-card:#242220;--ios-sep:rgba(84,84,88,.6);--ios-fill:rgba(118,118,128,.24)}
-html body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",system-ui,sans-serif;background:var(--ios-bg)!important;-webkit-font-smoothing:antialiased}
-.ios-card{background:var(--ios-card);border-radius:20px}
-html.dark .dark\:bg-slate-900{background-color:#242220!important}
-html.dark .dark\:bg-slate-800,html.dark .dark\:bg-slate-800\/60,html.dark .dark\:bg-slate-800\/80{background-color:#312c28!important}
-html.dark .dark\:border-slate-800,html.dark .dark\:border-slate-700{border-color:#453c35!important}
-.border-slate-200{border-color:#e5e5ea}
-.ios-nav{background:rgba(249,249,249,.78);color:#000;-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);border-bottom:.5px solid var(--ios-sep);padding-top:env(safe-area-inset-top)}
-html.dark .ios-nav{background:rgba(28,28,30,.78);color:#fff}
-html body .ios-nav button{background:var(--ios-fill)!important;border:0!important;color:inherit!important;border-radius:999px;font-weight:600}
-.ios-hero{max-width:56rem;margin:0 auto;padding:20px 16px 0}
-.ios-hero h1{font-size:2.1rem;font-weight:700;letter-spacing:-.02em;line-height:1.1}
-.ios-hero p{color:var(--ios-l2);margin-top:4px;font-size:.95rem}
-.ios-login{background:var(--ios-bg)}
-.mg>div{border-radius:18px}
-html body .b{border-radius:14px;padding:.8rem 1.1rem;font-size:.95rem;font-weight:600;box-shadow:none}
-html body .b:hover{transform:none;box-shadow:none;filter:none}
-html body .b:active{opacity:.6;filter:none}
-html body .b.bg-blue-600{background:var(--coffee)}
-html body .b.bg-emerald-600{background:#785339}
-html body .b.bg-red-600{background:#674437}
-html body .b.bg-amber-500{background:#805e40}
-html body .b.bg-indigo-600{background:#76563e}
-html body .b.bg-rose-600{background:#694635}
-html body .b.bg-slate-600,html body .b.bg-kg{background:var(--ios-fill)!important;color:var(--coffee)}
-html body .inp{border:0;border-radius:11px;background:var(--ios-fill)!important;color:inherit!important;padding:.65rem .8rem;font-size:1rem}
-html body .inp:focus{box-shadow:0 0 0 2px rgba(145,104,68,.55)}
-#modal>div>div,#help>div>div{border:0!important;border-radius:22px;background:rgba(255,252,247,.96)!important;-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px)}
-html.dark #modal>div>div,html.dark #help>div>div{background:rgba(43,38,34,.96)!important}
-#help>div>div{border-radius:22px 22px 0 0}
-@media(min-width:640px){#help>div>div{border-radius:22px}}
-html body #toast>div{border-radius:16px;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 8px 30px rgba(0,0,0,.2)}
+/* Vnosna polja */
+html body .inp{width:100%;padding:.7rem .85rem;border:1px solid var(--line);border-radius:14px;font-size:1rem;background:var(--bg)!important;color:inherit!important;transition:border-color .2s,box-shadow .2s}
+html body .inp:focus{border-color:var(--coffee);box-shadow:0 0 0 3px color-mix(in srgb,var(--coffee) 22%,transparent);outline:none}
+html body .inp::placeholder{color:var(--muted)}
+button:focus-visible{outline:2px solid var(--coffee);outline-offset:2px}
+html body input[type=checkbox]{accent-color:#2b7a56}
 .ios-sw{appearance:none;-webkit-appearance:none;width:51px;height:31px;border-radius:999px;background:rgba(120,120,128,.32);position:relative;transition:background .2s;flex-shrink:0;cursor:pointer}
 .ios-sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:transform .2s}
-.ios-sw:checked{background:#785339}
-.ios-sw:checked::after{transform:translateX(20px)}
-.ios-group{background:var(--ios-fill);border-radius:16px}
+html body .ios-sw:checked{background:#2b7a56}.ios-sw:checked::after{transform:translateX(20px)}
+.ios-group{background:var(--fill);border-radius:18px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{min-width:40px;height:38px;padding:0 12px;border-radius:999px;background:var(--ios-fill);font-size:1.05rem;font-weight:600;color:inherit;transition:opacity .15s,transform .15s}
+.chip{min-width:40px;height:38px;padding:0 12px;border-radius:999px;background:var(--fill);font-size:1.05rem;font-weight:600;color:inherit;transition:opacity .15s,transform .15s}
 .chip:active{opacity:.5;transform:scale(.94)}
 .chip-t{color:var(--coffee);font-size:.85rem}
-.bubble{background:var(--coffee);color:#fff;border-radius:18px 18px 18px 6px;padding:.55rem .85rem;font-size:.9rem;white-space:pre-wrap;width:fit-content;max-width:100%}
-:root{--ios-bg:#f5f2ed;--ios-card:#fffdf9;--ios-fill:#ece7df;--line:#dfd9d1;--coffee:#774831;--muted:#665d55;--ink:#302823;--wash:#f2ebe2;--green:#765237}
-html.dark{--ios-bg:#171615;--ios-card:#242220;--ios-fill:#393531;--line:#423b36;--coffee:#efbc93;--muted:#b8afa7;--ink:#faf3e9;--wash:#38302a;--green:#d6b58d;color-scheme:dark}
-html body{color:var(--ink)}
-.ios-nav{background:color-mix(in srgb,var(--ios-bg) 88%,transparent);border-color:var(--line)}
-html.dark .ios-nav{background:rgba(29,27,25,.88)}
+.bubble{background:#765139;color:#fff;border-radius:18px 18px 18px 6px;padding:.55rem .85rem;font-size:.9rem;white-space:pre-wrap;width:fit-content;max-width:100%}
+
+/* Površine */
+.ios-card{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)}
+html.dark .dark\:bg-slate-900{background-color:var(--card)!important}
+html.dark .dark\:bg-slate-800,html.dark .dark\:bg-slate-800\/60,html.dark .dark\:bg-slate-800\/80{background-color:var(--fill)!important}
+html.dark .dark\:border-slate-800,html.dark .dark\:border-slate-700{border-color:var(--line)!important}
+html body .border-slate-200{border-color:var(--line)}
+.ios-nav{background:color-mix(in srgb,var(--bg) 80%,transparent);color:var(--ink);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+html body .ios-nav button{background:var(--fill)!important;border:0!important;color:inherit!important;border-radius:999px;font-weight:600;min-width:44px;min-height:44px}
 .ios-nav>div{min-height:64px;height:auto;padding-block:8px;flex-wrap:wrap}
 .ios-nav>div>div:last-child{flex-wrap:wrap;justify-content:flex-end}
-.ios-nav button{min-width:44px;min-height:44px}
-.ios-hero{padding-top:18px}.hero-panel,.login-art{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 88% 28%,#b0835d 0%,#79533f 42%,#49332c 76%,#3b2925 100%)}
-.hero-panel{display:flex;align-items:center;min-height:182px;border-radius:26px;color:#fff7e8}
+#modal>div>div,#help>div>div{border:1px solid var(--line)!important;border-radius:26px;background:color-mix(in srgb,var(--card) 97%,transparent)!important;-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);box-shadow:0 30px 80px -24px rgba(0,0,0,.5);overflow-y:auto;max-height:90dvh}
+#help>div>div{border-radius:26px 26px 0 0}
+@media(min-width:640px){#help>div>div{border-radius:26px}}
+html body #toast>div{border-radius:16px;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+
+/* Hero in prijava */
+.ios-hero{max-width:56rem;margin:0 auto;padding:16px 16px 0}
+.hero-panel,.login-art{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 88% 28%,#b0835d 0%,#79533f 42%,#49332c 76%,#2f211d 100%)}
+.hero-panel{display:flex;align-items:center;min-height:176px;border-radius:28px;color:#fff7e8}
 .hero-copy{padding:26px 5%;position:relative;z-index:1;max-width:68%}
-.kicker{display:block;font-size:10px;font-weight:700;letter-spacing:.19em;color:#f3cda4}
-.hero-copy h1,.login-copy h1{letter-spacing:-.055em;font-weight:700;line-height:1.06}
-.hero-copy h1{font-size:clamp(32px,4.4vw,52px);margin:9px 0}
-.ios-hero .hero-copy p{color:#edd8c5;font-size:14px}
+.hero-copy h1,.login-copy h1{letter-spacing:-.045em;font-weight:800;line-height:1.05}
+.hero-copy h1{font-size:clamp(32px,4.6vw,54px);margin:0 0 8px}
+.ios-hero .hero-copy p{color:#edd8c5;font-size:14px;font-weight:500}
 .hero-art{position:absolute;inset:0 0 0 auto;width:42%;pointer-events:none}.hero-art svg,.login-art svg{height:100%;width:100%;display:block}
-.ios-login{padding:24px 16px;background:radial-gradient(ellipse at 50% 38%,var(--wash),var(--ios-bg) 65%)}
+.ios-login{padding:24px 16px;background:radial-gradient(ellipse at 50% 38%,var(--wash),var(--bg) 65%)}
 .ios-login .ios-card{overflow:hidden;padding:0 0 24px;max-width:400px}
 .login-art{height:178px;margin-bottom:25px}.login-art svg{transform:scale(1.08)}
-.login-copy{padding:0 26px}.login-copy .kicker{color:var(--coffee)}.login-copy h1{font-size:34px;margin:9px 0}.login-copy p{line-height:1.55;font-size:15px;color:var(--muted);margin-bottom:22px}
+.login-copy{padding:0 26px}.login-copy h1{font-size:34px;margin:0 0 9px}.login-copy p{line-height:1.55;font-size:15px;color:var(--muted);margin-bottom:22px}
 .ios-login .flex-col{padding:0 24px}.ios-login .flex-col button:last-child{color:var(--coffee);min-height:44px}
-.ios-card{border:1px solid var(--line);border-radius:23px;box-shadow:0 6px 20px -14px #27190e55}
-html body .ios-login .b{background:#754933;color:white;gap:12px}
-.round-panel{text-align:left}.round-panel>.text-xs:first-child{font-size:13px;color:var(--muted);font-weight:600}
-.round-panel>.text-3xl{font-size:clamp(32px,5vw,47px);color:var(--coffee);letter-spacing:-.055em;line-height:1.1;overflow-wrap:anywhere}
-.round-panel .grid{border-top:1px solid var(--line);padding-top:14px}
-html body .round-panel .b{display:flex;align-items:center;justify-content:flex-start;gap:10px;background:var(--wash);color:var(--ink);min-height:44px}
-html body .round-panel .b.bg-emerald-600{background:#754933;color:#fff}
-html body .round-panel .b.bg-red-600{color:#76503b}html.dark body .round-panel .b.bg-red-600{color:#dfbfa2}
-html body .round-panel .b.bg-slate-600{justify-content:center;background:transparent!important;color:var(--muted);font-size:13px}
-.team-title{font-size:22px;font-weight:700;letter-spacing:-.04em;margin:22px 0 10px}
-.mg{grid-template-columns:repeat(var(--c),minmax(0,1fr))}.mg>div{min-width:0}.mg>div>.mt-auto{flex-wrap:wrap}
-.mg .pulse-green,.mg .ring-2{animation:none;box-shadow:none}
-.mg .pulse-green{border-color:var(--green)}
-#modal>div>div,#help>div>div{overflow-y:auto;max-height:90dvh}
-#app main{padding-bottom:max(28px,env(safe-area-inset-bottom))}
-@media(max-width:639px){.hero-panel{min-height:144px;border-radius:21px}.hero-copy{padding:18px;max-width:71%}.hero-copy h1{font-size:clamp(29px,7.9vw,42px)}.hero-art{width:35%;right:-2%}.hero-art svg{transform:scale(1.23)}.ios-hero{padding-top:12px}
-.ios-nav>div{flex-wrap:nowrap}.ios-nav>div>div:last-child{gap:3px}.ios-nav button{padding-inline:7px}.mg button{min-height:44px}.round-panel .grid{gap:7px}.round-panel .grid .b{padding:.65rem .9rem}.ios-login{min-height:100svh}
-}
+.ios-login .b{gap:12px}
 
-/* Member cards share the same surface; emphasis follows the order of play. */
-html body .mg>[data-team-state]{background:var(--ios-card);color:var(--ink);border:1px solid var(--line);box-shadow:none;opacity:1}
-html body .mg>[data-team-state=next]{background:var(--wash);border:1px solid #b79772}
-html body .mg>[data-team-state=payer]{background:var(--wash);border:2px solid var(--coffee)}
-html body .mg>[data-team-state=away],html body .mg>[data-team-state=unavailable]{background:var(--ios-bg)}
-html body .mg .rounded-full,html body .mg .rounded-md{background:var(--ios-fill);color:var(--coffee);border-color:var(--line)}
-html body .mg .leading-tight{color:var(--muted)}
-html body .mg [data-team-state=payer] .leading-tight,html body .mg [data-team-state=next] .leading-tight{color:var(--coffee);font-weight:700}
-html body .mg button{background:var(--ios-card);color:var(--ink);border-color:var(--line)}
-html body .mg button:hover{background:var(--wash)}
-html body .b.bg-blue-600,.bubble{background:#765139;color:#fff}
-html body .ios-sw:checked{background:#8a6749}
-html body input[type=checkbox]{accent-color:#886346}
-html body .inp::placeholder{color:var(--muted)}
-
-:root{--mint:#256149;--mint-bg:#e9f3e9;--mint-edge:#77a88a;--honey:#805018;--honey-bg:#fff2d8;--honey-edge:#cea15a;--plum:#614772;--plum-bg:#f0e8f3}
-html.dark{--mint:#b1deba;--mint-bg:#23382e;--mint-edge:#709e7d;--honey:#f0c78b;--honey-bg:#3c3123;--honey-edge:#b18a51;--plum:#dec3e8;--plum-bg:#39303e}
-html body .round-panel .b.bg-emerald-600,#help .bg-emerald-600{background:#326b50;color:white}
-html body .round-panel .b.bg-amber-500,#help .bg-amber-500{background:var(--honey-bg);color:var(--honey)}
-html body .round-panel .b.bg-indigo-600,#help .bg-indigo-600{background:var(--plum-bg);color:var(--plum)}
-html body .mg>[data-team-state=next]{background:var(--honey-bg);border-color:var(--honey-edge)}
-html body .mg>[data-team-state=payer]{background:var(--mint-bg);border-color:var(--mint-edge)}
-html body .mg [data-team-state=next] .leading-tight,.round-panel[data-round=next]>.text-3xl{color:var(--honey)}
-html body .mg [data-team-state=payer] .leading-tight,html body .mg [data-team-state=payer] strong,.round-panel[data-round=payer]>.text-3xl{color:var(--mint)}
-.round-panel[data-round]>.text-xs:first-child{display:inline-flex;align-items:center;gap:7px}
+/* Glavna plošča: kdo je na vrsti */
+html body .round-panel{text-align:center}
+.round-panel[data-round]>.text-xs:first-child{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;background:var(--honey-bg);color:var(--honey)!important;font-size:12.5px;font-weight:700}
+.round-panel[data-round=payer]>.text-xs:first-child{background:var(--g-bg);color:var(--g)!important}
 .round-panel[data-round]>.text-xs:first-child::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--honey-edge)}
-.round-panel[data-round=payer]>.text-xs:first-child::before{background:var(--mint-edge)}
+.round-panel[data-round=payer]>.text-xs:first-child::before{background:var(--g-edge)}
+.round-panel>.text-3xl{font-size:clamp(36px,7vw,56px);font-weight:800;letter-spacing:-.05em;line-height:1.08;overflow-wrap:anywhere;margin-block:10px}
+.round-panel[data-round=next]>.text-3xl{color:var(--honey)}
+.round-panel[data-round=payer]>.text-3xl{color:var(--g)}
+.round-panel .grid{border-top:1px solid var(--line);padding-top:16px;gap:10px;margin-top:18px}
+html body .round-panel .b{min-height:52px;font-size:1rem;border-radius:16px}
+html body .round-panel .b.bg-emerald-600{box-shadow:0 10px 20px -12px #2b7a56}
+html body .round-panel .b.bg-red-600{box-shadow:0 10px 20px -12px #d92d20}
+html body .round-panel .b.bg-slate-600{background:transparent!important;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line);font-size:.9rem;min-height:44px}
+
+/* Ekipa */
+.team-title{font-size:22px;font-weight:800;letter-spacing:-.03em;margin:26px 0 12px}
+.mg{display:grid;gap:12px;grid-template-columns:repeat(var(--c),minmax(0,1fr))}
+.mg>div{min-width:0}.mg>div>.mt-auto{flex-wrap:wrap}
+@media(max-width:480px){.mg{grid-template-columns:repeat(2,1fr)!important}}
+html body .mg>[data-team-state]{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow);opacity:1;animation:none}
+html body .mg>[data-team-state=next]{background:var(--honey-bg);border-color:var(--honey-edge)}
+html body .mg>[data-team-state=payer]{background:var(--g-bg);border:2px solid var(--g-edge)}
+html body .mg>[data-team-state=unavailable]{background:var(--red-bg);border-color:var(--red-edge)}
+html body .mg>[data-team-state=away]{background:transparent;border-style:dashed;box-shadow:none}
+html body .mg>[data-team-state=away] strong{color:var(--muted)}
+html body .mg strong{font-size:15px}
+html body .mg .rounded-full,html body .mg .rounded-md{background:var(--fill);color:var(--coffee);border-color:var(--line)}
+html body .mg .leading-tight{color:var(--muted);font-weight:600}
+html body .mg [data-team-state=next] .leading-tight{color:var(--honey);font-weight:700}
+html body .mg [data-team-state=payer] .leading-tight,html body .mg [data-team-state=payer] strong{color:var(--g);font-weight:700}
+html body .mg [data-team-state=unavailable] .leading-tight{color:var(--red-ink);font-weight:700}
+html body .mg button{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px}
+html body .mg button:hover{background:var(--wash)}
+
+/* Animacije in ostalo */
+@keyframes kfade{from{opacity:0}to{opacity:1}}
+@keyframes kpop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+#modal>div,#help>div{animation:kfade .15s ease-out}
+#modal>div>div,#help>div>div{animation:kpop .18s ease-out}
+summary{list-style:none}summary::-webkit-details-marker{display:none}
+#app main{padding-bottom:max(28px,env(safe-area-inset-bottom))}
+@media(prefers-reduced-motion:reduce){#modal>div,#modal>div>div,#help>div,#help>div>div{animation:none}.b{transition:none}}
+@media(max-width:639px){.hero-panel{min-height:144px;border-radius:22px}.hero-copy{padding:18px;max-width:71%}.hero-copy h1{font-size:clamp(29px,7.9vw,42px)}.hero-art{width:35%;right:-2%}.hero-art svg{transform:scale(1.23)}.ios-hero{padding-top:12px}
+.ios-nav>div{flex-wrap:nowrap}.ios-nav>div>div:last-child{gap:3px}.ios-nav button{padding-inline:7px}.mg button{min-height:44px}.round-panel .grid{gap:8px}.ios-login{min-height:100svh}}
 </style>
 </head>
 <body class="min-h-screen text-slate-800 bg-slate-100 dark:bg-slate-950 dark:text-slate-100">
@@ -808,7 +785,7 @@ const lbl='block text-xs font-semibold text-slate-600 dark:text-slate-400';
 
 function loginView(){
   return `<div class="min-h-screen flex items-center justify-center p-4 ios-login"><div class="${card} max-w-sm w-full text-center">
-    <div class="login-art">${coffeeArt}</div><div class="login-copy"><span class="kicker">KAVNI KROG</span><h1>Odmor za kavo</h1><p>Preveri, kdo je na vrsti za naslednjo rundo, ali povabi ekipo na kavo.</p></div>
+    <div class="login-art">${coffeeArt}</div><div class="login-copy"><h1>Odmor za kavo</h1><p>Preveri, kdo je na vrsti za naslednjo rundo, ali povabi ekipo na kavo.</p></div>
     <div class="flex flex-col gap-3">
       <button onclick="A.guest()" class="b bg-blue-600 hover:bg-blue-500 font-bold text-sm py-3 shadow-lg">Vstopi v aplikacijo <span aria-hidden="true">→</span></button>
       <button onclick="A.help()" class="text-xs text-blue-600 dark:text-blue-400 font-semibold hover:underline py-1">Kako deluje aplikacija?</button>
@@ -860,7 +837,7 @@ function header(){
 
 function hero(){
   const d=new Date().toLocaleDateString('sl-SI',{weekday:'long',day:'numeric',month:'long'});
-  return `<section class="ios-hero"><div class="hero-panel"><div class="hero-copy"><span class="kicker">ODMOR ZA KAVO</span><h1>${tab==='admin'?'Skrbniške nastavitve':tab==='history'?'Zgodovina častitev':'Kdo časti kavo?'}</h1><p class="capitalize">${esc(d)}</p></div><div class="hero-art">${coffeeArt}</div></div></section>`;
+  return `<section class="ios-hero"><div class="hero-panel"><div class="hero-copy"><h1>${tab==='admin'?'Skrbniške nastavitve':tab==='history'?'Zgodovina častitev':'Kdo časti kavo?'}</h1><p class="capitalize">${esc(d)}</p></div><div class="hero-art">${coffeeArt}</div></div></section>`;
 }
 
 function viewMain(){
@@ -943,7 +920,7 @@ function viewHistory(){
     const [y,m,d]=l.d.split('-').map(Number);
     const dt=new Date(y,m-1,d);
     const ml=dt.toLocaleDateString('sl-SI',{month:'long',year:'numeric'});
-    if(ml!==lastM){html+=`<div class="text-xs font-bold uppercase tracking-widest mt-5 mb-2" style="color:var(--coffee)">${esc(ml)}</div>`;lastM=ml}
+    if(ml!==lastM){html+=`<div class="text-sm font-bold capitalize mt-5 mb-2" style="color:var(--coffee)">${esc(ml)}</div>`;lastM=ml}
     const dl=dt.toLocaleDateString('sl-SI',{weekday:'long',day:'numeric',month:'numeric',year:'numeric'});
     const tl=typeLbl[l.type]||'';
     html+=`<div class="ios-group flex items-center justify-between gap-2 px-3 py-2.5 mb-1.5">
@@ -1155,7 +1132,7 @@ function viewAdmin(){
     <label class="${lbl}">Power Automate Webhook URL<input id="t_url" value="${esc(CFG.webhook)}" class="inp mt-1" placeholder="https://..."></label>
     <p class="text-xs text-slate-500 dark:text-slate-400">Ob izbiri gumba se besedilo samo predizpolni. Ime, uro in datum aplikacija vstavi sama.</p>
     <div class="space-y-3">${msgs||'<div class="text-xs text-slate-500 p-2">Ni nastavljenih Teams obvestil. Kliknite "Dodaj obvestilo".</div>'}</div>
-    <div class="flex gap-2 pt-2"><button onclick="A.saveCfg()" class="b bg-kg hover:bg-slate-800">💾 Shrani nastavitve</button><button onclick="A.testTeams()" class="b bg-indigo-600 hover:bg-indigo-500">Pošlji test na Teams</button></div>
+    <div class="flex gap-2 pt-2"><button onclick="A.saveCfg()" class="b bg-blue-600">💾 Shrani nastavitve</button><button onclick="A.testTeams()" class="b bg-indigo-600 hover:bg-indigo-500">Pošlji test na Teams</button></div>
   </div>
 
   <div class="${card} space-y-3"><h2 class="font-bold text-lg">👥 Ekipa</h2><div class="grid sm:grid-cols-2 gap-2">${team}</div>
